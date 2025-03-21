@@ -38,9 +38,10 @@ class HistoricalBot:
                 access_token_secret=TWITTER_ACCESS_TOKEN_SECRET
             )
             
-            # Verify credentials
-            self.api.verify_credentials()
-            print("Twitter authentication successful!")
+            # Verify credentials and get user info
+            user_info = self.api.verify_credentials()
+            self.username = user_info.screen_name
+            print(f"Twitter authentication successful! Logged in as @{self.username}")
             
         except ValueError as e:
             print(f"Authentication Error: {str(e)}")
@@ -164,9 +165,18 @@ class HistoricalBot:
                 # Process all tweets for the day
                 for tweet in self.scheduled_tweets:
                     try:
-                        self.client.create_tweet(text=tweet['text'])
+                        # Post tweet and capture the response
+                        response = self.client.create_tweet(text=tweet['text'])
+                        
+                        # Extract tweet ID from response
+                        tweet_id = response.data['id']
+                        
+                        # Construct tweet URL with actual username
+                        tweet_url = f"https://twitter.com/{self.username}/status/{tweet_id}"
+                        
                         print(f"\nSuccessfully tweeted at {datetime.now().strftime('%H:%M:%S')}:")
                         print(tweet['text'])
+                        print(f"\nTweet link: {tweet_url}")
                     except Exception as e:
                         print(f"Error posting tweet: {e}")
                     

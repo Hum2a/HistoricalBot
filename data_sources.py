@@ -2,10 +2,15 @@ import requests
 from datetime import datetime
 import wikipedia
 from bs4 import BeautifulSoup
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 class HistoricalDataCollector:
     def __init__(self):
-        self.calendarific_api_key = "NZlucUeaqlQXq4mCy83VN7eAswuFENY2"
+        self.calendarific_api_key = os.getenv("CALENDARIFIC_API_KEY")
     
 
     def get_wikipedia_events(self, month, day):
