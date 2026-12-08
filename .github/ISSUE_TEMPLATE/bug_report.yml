@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in HistoricalBot failed or did not match the README
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Do not paste API keys, tokens, or the contents of `.env`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What you expected, and what the bot or collector did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. python test_sources.py
+        2. python bot.py
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Python version
+      placeholder: "3.11.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Redact account names if you prefer. Never include secrets.
+      render: text
+    validations:
+      required: false
